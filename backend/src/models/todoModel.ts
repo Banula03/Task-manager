@@ -8,6 +8,7 @@ export interface ITodo extends Document {
   priority: 'Low' | 'Medium' | 'High';
   category: 'General' | 'Work' | 'Personal' | 'Shopping' | 'Health';
   dueDate?: Date;
+  completedAt?: Date;
 }
 
 const todoSchema: Schema = new Schema(
@@ -42,6 +43,9 @@ const todoSchema: Schema = new Schema(
       default: 'General',
     },
     dueDate: {
+      type: Date,
+    },
+    completedAt: {
       type: Date,
     },
   },
